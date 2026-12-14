@@ -9,6 +9,31 @@ const greetingCardCategories = [
   { id: "christmas", name: "Christmas", folder: "christmas", designs: ["C1", "C2", "C3", "C4", "C5", "C6"] },
 ];
 
+const diyKits = [
+  {
+    name: "Cut, Paste & Create",
+    images: [
+      "DIY_Christmas_Card_Making_Kit_CutPaste&Create_CS-2.jpeg",
+      "DIY_Christmas_Card_Making_Kit_CutPaste&Create_CS-3.jpeg",
+    ],
+  },
+  {
+    name: "Popup Magic",
+    images: [
+      "DIY_Christmas_Card_Making_Kit_PopupMagic_CP-1.jpeg",
+      "DIY_Christmas_Card_Making_Kit_PopupMagic_CP-2.jpeg",
+      "DIY_Christmas_Card_Making_Kit_PopupMagic_CP-3.jpeg",
+    ],
+  },
+  {
+    name: "Teen & Adult Edition",
+    images: [
+      "DIY_Christmas_Card_Making_Kit_Teen&AdultEdition_CT-2.jpeg",
+      "DIY_Christmas_Card_Making_Kit_Teen&AdultEdition_CT-3.jpeg",
+    ],
+  },
+];
+
 function App() {
   return (
     <div className="site-shell">
@@ -136,28 +161,60 @@ function App() {
           </div>
         </section>
 
-        <section className="kit-feature" id="kits">
-          <div className="kit-feature__art" aria-hidden="true">
-            <div className="kit-feature__sheet kit-feature__sheet--back" />
-            <div className="kit-feature__sheet kit-feature__sheet--front">
-              <span>your<br />hands,<br /><em>your heart</em></span>
-              <i>✿</i>
+        <section className="kit-catalog" id="kits">
+          <div className="section-wrap">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">MAKE SOMETHING BY HAND</p>
+                <h2>DIY kits for your <em>creative side.</em></h2>
+              </div>
+              <a className="text-link" href="#contact">Ask about a kit <span aria-hidden="true">↗</span></a>
             </div>
-            <span className="kit-feature__sparkle">✳</span>
-            <span className="kit-feature__caption">make a little something</span>
-          </div>
-          <div className="kit-feature__copy">
-            <p className="eyebrow"><span /> A LITTLE EXTRA SPECIAL</p>
-            <h2>Make it, send it,<br /><em>mean it.</em></h2>
-            <p>
-              Our DIY card kits bring the fun of making right to your table.
-              A thoughtful project for a slow afternoon—and a one-of-a-kind
-              card to give when you’re done.
-            </p>
-            <a className="button button--dark" href="#contact">
-              Discover the DIY kits <span aria-hidden="true">↗</span>
-            </a>
-            <p className="kit-feature__footnote">No fancy skills needed. Just a little imagination.</p>
+            <div className="product-grid">
+              {diyKits.map((kit) => (
+                <article className="product-card kit-card" key={kit.name}>
+                  <div className="kit-card__gallery">
+                    {kit.images.map((image, index) => {
+                      const imagePath = `/images/diy-kits/${image}`;
+
+                      return (
+                        <a
+                          className={`kit-card__image${index === 0 ? " kit-card__image--featured" : ""}`}
+                          href={imagePath}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`Open ${kit.name} kit photo ${index + 1}`}
+                          key={image}
+                        >
+                          <img
+                            src={imagePath}
+                            alt={`${kit.name} DIY card-making kit, photo ${index + 1}`}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </a>
+                      );
+                    })}
+                  </div>
+                  <div className="product-card__details">
+                    <div>
+                      <p className="product-card__category">DIY CARD-MAKING KIT</p>
+                      <h4>{kit.name}</h4>
+                      <p className="product-card__description">
+                        Christmas card-making kit · {kit.images.length} photos
+                      </p>
+                    </div>
+                    <a
+                      className="product-card__arrow"
+                      href="#contact"
+                      aria-label={`Ask about the ${kit.name} DIY kit`}
+                    >
+                      ↗
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
