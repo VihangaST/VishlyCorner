@@ -120,7 +120,7 @@ function App() {
                 </div>
                 <div className="product-grid">
                   {category.designs.map((design) => {
-                    const imagePath = `/images/greeting-cards/${category.folder}/${design}.png`;
+                    const imagePath = `${import.meta.env.BASE_URL}images/greeting-cards/${category.folder}/${design}.png`;
 
                     return (
                       <article className="product-card" key={design}>
@@ -175,7 +175,7 @@ function App() {
                 <article className="product-card kit-card" key={kit.name}>
                   <div className="kit-card__gallery">
                     {kit.images.map((image, index) => {
-                      const imagePath = `/images/diy-kits/${image}`;
+                      const imagePath = `${import.meta.env.BASE_URL}images/diy-kits/${image}`;
 
                       return (
                         <a
