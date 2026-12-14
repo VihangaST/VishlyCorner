@@ -1,0 +1,13 @@
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+}
+
+::selection {
+  background: #dce1d0;
+  color: #30362c;
+}
